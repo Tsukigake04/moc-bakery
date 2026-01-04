@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mộc Bakery - Brand Visual Identity</title>
+    
+    <!-- Nhúng Font từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            /* Color Palette đã chọn */
+            --color-primary: #C37960;    /* Terra Cotta - Đất nung, vỏ bánh */
+            --color-secondary: #6C7565;  /* Sage Green - Cây lúa, thiên nhiên */
+            --color-bg: #F4EDE7;         /* Cream/Alabaster - Bột mì, nền */
+            --color-accent: #D32F2F;     /* Strawberry Red - Nút bấm, điểm nhấn */
+            --color-text: #2c2c2c;       /* Dark Gray - Văn bản */
+            
+            /* Fonts */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            font-family: var(--font-body);
+            color: var(--color-text);
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 2px solid var(--color-bg);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-secondary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--color-primary);
+            padding-left: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* LOGO SECTION */
+        .logo-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 60px;
+            background-color: var(--color-bg);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Trang trí nền nhẹ cho logo */
+        .logo-display::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .logo-svg {
+            width: 180px;
+            height: 180px;
+            z-index: 1;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            letter-spacing: 3px;
+            z-index: 1;
+            margin-top: -10px;
+        }
+        
+        .logo-text span {
+            color: var(--color-primary);
+        }
+
+        .logo-concept-desc {
+            text-align: center;
+            max-width: 600px;
+            margin-top: 20px;
+            font-style: italic;
+            color: #666;
+            z-index: 1;
+        }
+
+        /* COLOR PALETTE SECTION */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .color-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .color-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .color-swatch {
+            height: 120px;
+            width: 100%;
+        }
+
+        .color-info {
+            padding: 15px;
+            background: white;
+            border: 1px solid #eee;
+            border-top: none;
+        }
+
+        .color-name {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .color-hex {
+            font-family: monospace;
+            color: #666;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* TYPOGRAPHY SECTION */
+        .type-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .font-spec {
+            padding: 20px;
+            background: var(--color-bg);
+            border-radius: 8px;
+        }
+
+        .font-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .playfair { font-family: var(--font-heading); }
+        .montserrat { font-family: var(--font-body); }
+
+        /* APP MOCKUP SECTION */
+        .app-mockup-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .phone-frame {
+            width: 320px;
+            height: 640px;
+            border: 12px solid #333;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            background-color: white;
+            padding: 20px 20px 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .app-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .app-banner {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-banner::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .cat-chip {
+            padding: 8px 16px;
+            background: #eee;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .cat-chip.active {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .app-product {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .product-img {
+            width: 70px;
+            height: 70px;
+            background-color: #F4EDE7;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C37960;
+            font-size: 0.8rem;
+        }
+
+        .btn-order {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+        }
+        
+        .nav-bar {
+            height: 60px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: white;
+        }
+        
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background: #ddd;
+            border-radius: 4px;
+        }
+        .nav-icon.active {
+            background: var(--color-primary);
+        }
+/* Hiệu ứng xuất hiện từ dưới lên */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Áp dụng cho các đề mục và section */
+section {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Làm cho các section hiện ra lần lượt (Staggered animation) */
+section:nth-child(1) { animation-delay: 0.2s; }
+section:nth-child(2) { animation-delay: 0.4s; }
+section:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.phone-frame {
+    animation: float 4s ease-in-out infinite; /* Lặp lại vô tận */
+}
+
+/* Hiệu ứng cho các tab phân loại bánh */
+.cat-chip {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.cat-chip:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Hiệu ứng cho nút dấu (+) */
+.app-product div[style*="background: #C37960"] {
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.app-product div[style*="background: #C37960"]:hover {
+    transform: rotate(90deg) scale(1.2);
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>MỘC BAKERY</h1>
+            <p>Visual Identity System & Brand Guidelines</p>
+        </header>
+
+        <!-- 1. LOGO SECTION -->
+        <section>
+            <h2>1. Logo & Symbolism</h2>
+            <div class="logo-display">
+                <!-- SVG Logo: Pure Wheat Stalk in Circle -->
+                <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer Decorative Circle (The Plate / The Earth / Wholeness) -->
+                    <circle cx="50" cy="50" r="45" stroke="#C37960" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="38" stroke="#C37960" stroke-width="2"/>
+
+                    <!-- The Wheat Stalk (Central Element) -->
+                    <!-- Stem -->
+                    <path d="M50 85C50 85 50 60 50 20" stroke="#6C7565" stroke-width="2.5" stroke-linecap="round"/>
+                    
+                    <!-- Leaves/Grains Left -->
+                    <path d="M50 30C45 35 40 32 40 25" stroke="#6C7565" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M50 40C42 45 35 40 35 32" stroke="#6C7565" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M50 50C42 55 38 52 38 45" stroke="#6C7565" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                    <!-- Leaves/Grains Right -->
+                    <path d="M50 28C55 33 60 30 60 23" stroke="#6C7565" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M50 38C58 43 65 38 65 30" stroke="#6C7565" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M50 48C58 53 62 50 62 43" stroke="#6C7565" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                
+                <div class="logo-text">Mộc <span>Bakery</span></div>
+                
+                <p class="logo-concept-desc">
+                    <strong>Ý tưởng mới:</strong> Loại bỏ yếu tố công nghệ (Pin), tập trung hoàn toàn vào <strong>Bông lúa</strong> nằm trọn trong vòng tròn. <br>
+                    Vòng tròn tượng trưng cho sự trọn vẹn, chiếc đĩa bánh, và quy trình khép kín (Vertical Supply Chain).<br>
+                    Thiết kế tối giản (Minimalist Line-art) tôn vinh giá trị cốt lõi: Nguyên liệu tự nhiên.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. COLOR PALETTE -->
+        <section>
+            <h2>2. Color Palette</h2>
+            <div class="color-grid">
+                <!-- Terra Cotta -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: var(--color-primary);"></div>
+                    <div class="color-info">
+                        <span class="color-name">Terra Cotta</span>
+                        <span class="color-hex">#C37960</span>
+                        <p style="font-size: 0.8rem; margin-top:5px;">Sự ấm áp, lò nướng, đất mẹ.</p>
+                    </div>
+                </div>
+
+                <!-- Sage Green -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: var(--color-secondary);"></div>
+                    <div class="color-info">
+                        <span class="color-name">Sage Green</span>
+                        <span class="color-hex">#6C7565</span>
+                        <p style="font-size: 0.8rem; margin-top:5px;">Organic, tươi mới, cây lúa.</p>
+                    </div>
+                </div>
+
+                <!-- Cream -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: var(--color-bg); border-bottom: 1px solid #ddd;"></div>
+                    <div class="color-info">
+                        <span class="color-name">Cream/Alabaster</span>
+                        <span class="color-hex">#F4EDE7</span>
+                        <p style="font-size: 0.8rem; margin-top:5px;">Bột mì, sự tinh khiết, nền nã.</p>
+                    </div>
+                </div>
+
+                <!-- Strawberry Red -->
+                <div class="color-card">
+                    <div class="color-swatch" style="background-color: var(--color-accent);"></div>
+                    <div class="color-info">
+                        <span class="color-name">Strawberry Red</span>
+                        <span class="color-hex">#D32F2F</span>
+                        <p style="font-size: 0.8rem; margin-top:5px;">Nút đặt hàng (CTA), sự ngon miệng.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TYPOGRAPHY -->
+        <section>
+            <h2>3. Typography Kit</h2>
+            <div class="type-demo">
+                <div class="font-spec playfair">
+                    <div class="font-name">Playfair Display</div>
+                    <p style="font-style: italic; opacity: 0.7;">Serif - Dùng cho Tiêu đề & Logo</p>
+                    <hr style="border: 0; border-top: 1px solid #ccc; margin: 10px 0;">
+                    <div style="font-size: 2rem; font-weight: 700;">Hương Vị Mộc Mạc</div>
+                    <div style="font-size: 1.5rem; font-weight: 600;">Từ Nông Trại Đến Bàn Ăn</div>
+                    <p style="margin-top: 10px;">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+                </div>
+
+                <div class="font-spec montserrat">
+                    <div class="font-name">Montserrat</div>
+                    <p style="font-style: italic; opacity: 0.7;">Sans-Serif - Dùng cho App UI</p>
+                    <hr style="border: 0; border-top: 1px solid #ccc; margin: 10px 0;">
+                    <div style="font-weight: 700;">Chi tiết đơn hàng</div>
+                    <p>Cam kết không chất bảo quản, sử dụng men tự nhiên.</p>
+                    <p style="font-weight: 500;">a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. APP INTERFACE DEMO -->
+        <section>
+            <h2>4. App Interface Concept</h2>
+            <div class="app-mockup-container">
+                <div class="phone-frame">
+                    <!-- Mockup Header -->
+                    <div class="app-header">
+    <div id="back-btn" style="visibility: hidden; cursor: pointer; font-size: 1.2rem;" onclick="goBack()">←</div>
+    <div style="font-family: 'Playfair Display'; color: #C37960; font-weight: bold; font-size: 1.2rem;">Mộc Bakery</div>
+    <div style="cursor:pointer" onclick="toggleLogin()">👤</div>
+</div>
+                    <div id="product-detail" style="display:none; position:absolute; top:60px; left:0; width:100%; height:calc(100% - 120px); background:white; z-index:50; padding:20px;">
+    <div style="width:100%; height:200px; background:#F4EDE7; border-radius:15px; display:flex; align-items:center; justify-content:center; font-size:4rem;">🥖</div>
+    <h3 id="detail-name" style="font-family:var(--font-heading); margin-top:20px;">Tên sản phẩm</h3>
+    <p id="detail-desc" style="font-size:0.9rem; color:#666;">Thành phần chi tiết...</p>
+    <hr style="border:0; border-top:1px solid #eee; margin:20px 0;">
+    <p><strong>Dinh dưỡng:</strong> 250 kcal | 10g Protein</p>
+    <button class="btn-order" onclick="goBack()" style="background:var(--color-secondary)">QUAY LẠI THỰC ĐƠN</button>
+</div>
+                    <!-- Mockup Body -->
+                 <div class="app-body">
+    <div id="login-overlay" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:white; z-index:100; padding:20px;">
+        <h3 style="font-family:var(--font-heading)">Đăng nhập viên mãn</h3>
+        <input type="text" placeholder="Email/Số điện thoại" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px;">
+        <input type="password" placeholder="Mật khẩu" style="width:100%; padding:10px; margin-bottom:10px; border:1px solid #ddd; border-radius:8px;">
+        <button class="btn-order" onclick="toggleLogin()">ĐĂNG NHẬP</button>
+        <p style="text-align:center; font-size:0.8rem; margin-top:10px; cursor:pointer" onclick="alert('Chức năng đăng ký đang phát triển!')">Chưa có tài khoản? Đăng ký</p>
+    </div>
+
+    <div style="margin-bottom: 15px; display: flex; justify-content: space-between;">
+        <div>
+            <span style="font-size: 0.8rem; color: #888;">Giao đến:</span><br>
+            <span style="font-weight: 600; font-size: 0.9rem;">📍 144 Xuân Thủy...</span>
+        </div>
+        <div style="cursor:pointer" onclick="toggleLogin()">👤</div>
+    </div>
+
+                        <h4 style="margin-bottom: 15px; margin-top: 10px;">Phổ biến nhất</h4>
+
+                        <!-- Product 1 -->
+                        <div class="app-product">
+                            <div class="product-img">🥖</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: bold; font-size: 0.95rem;">Sourdough Nguyên Cám</div>
+                                <div style="font-size: 0.75rem; color: #888;">Men tự nhiên 48h</div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 5px;">
+                                    <div style="color: #C37960; font-weight: bold;">45.000đ</div>
+                                    <div style="width: 24px; height: 24px; background: #C37960; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem;">+</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="app-product">
+        <div class="product-img" onclick="showInfo('Sourdough', 'Bột mì nguyên cám, Men tự nhiên, Muối biển, Nước tinh khiết.')">🥖</div>
+        <div style="flex: 1;">
+            <div style="font-weight: bold; font-size: 0.95rem;">Sourdough</div>
+            <div style="color: #C37960; font-weight: bold;">45.000đ</div>
+            <div style="display: flex; gap: 10px; align-items: center; margin-top: 5px;">
+                <button onclick="updateCart('Sourdough', -1)" style="border:1px solid #ddd; background:none; border-radius:4px; width:25px;">-</button>
+                <span id="qty-Sourdough">0</span>
+                <button onclick="updateCart('Sourdough', 1)" style="border:1px solid #ddd; background:none; border-radius:4px; width:25px;">+</button>
+            </div>
+        </div>
+    </div>
+
+    <button id="cart-btn" class="btn-order">GIỎ HÀNG (0đ)</button>
+</div>
+
+                    <!-- Bottom Nav -->
+                    <div class="nav-bar">
+                        <div class="nav-icon active"></div>
+                        <div class="nav-icon"></div>
+                        <div class="nav-icon"></div>
+                        <div class="nav-icon"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+<script>
+    let cart = { 'Sourdough': { price: 45000, qty: 0 } };
+
+    // Hàm mở trang đăng nhập
+    function toggleLogin() {
+        document.getElementById('login-overlay').style.display = 'block';
+        showBackButton(true);
+    }
+
+    // Hàm mở chi tiết sản phẩm
+    function showInfo(name, ingredients, icon) {
+        document.getElementById('product-detail').style.display = 'block';
+        document.getElementById('detail-name').innerText = name;
+        document.getElementById('detail-desc').innerText = ingredients;
+        document.getElementById('product-detail').querySelector('div').innerText = icon;
+        showBackButton(true);
+    }
+
+    // Hàm QUAY LẠI chính
+    function goBack() {
+        // Ẩn tất cả các màn hình phụ
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('product-detail').style.display = 'none';
+        
+        // Ẩn chính nút Back trên Header
+        showBackButton(false);
+    }
+
+    // Hàm ẩn/hiện nút Back trên thanh Header
+    function showBackButton(isVisible) {
+        document.getElementById('back-btn').style.visibility = isVisible ? 'visible' : 'hidden';
+    }
+
+    // Giữ nguyên hàm cập nhật giỏ hàng của Tuan
+    function updateCart(name, change) {
+        let item = cart[name];
+        item.qty += change;
+        if (item.qty < 0) item.qty = 0;
+        document.getElementById(`qty-${name}`).innerText = item.qty;
+        let total = item.qty * item.price;
+        document.getElementById('cart-btn').innerText = `XEM GIỎ HÀNG (${total.toLocaleString()}đ)`;
+    }
+</script>
+</body>
+</html>
